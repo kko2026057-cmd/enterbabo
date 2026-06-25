@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>유튜브 (YouTube)</title>
+    <style>
+        body {
+            background-color: #0078D7;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 10%;
+            cursor: none;
+            overflow: hidden;
+            user-select: none;
+        }
+        .emoticon { font-size: 100px; margin-bottom: 20px; }
+        .title { font-size: 30px; font-weight: 300; line-height: 1.5; }
+        .info { margin-top: 50px; font-size: 16px; color: #E0E0E0; }
+    </style>
+</head>
+<body onclick="goFullScreen()">
+    <div class="emoticon">:(</div>
+    <div class="title">
+        PC에 문제가 발생하여 다시 시작해야 합니다.<br>
+        일부 오류 정보가 수집되면 자동으로 다시 시작됩니다.
+    </div>
+    <div class="info">
+        <span id="progress">0</span>% 완료<br><br>
+        자세한 내용을 보려면 나중에 온라인에서 이 오류를 검색할 수 있습니다: CRITICAL_PROCESS_DIED
+    </div>
+
+    <script>
+        // 전체화면 요청 함수
+        function goFullScreen() {
+            const docV = document.documentElement;
+            if (docV.requestFullscreen) docV.requestFullscreen();
+            else if (docV.webkitRequestFullscreen) docV.webkitRequestFullscreen(); // 크롬, 사파리 구버전
+            else if (docV.msRequestFullscreen) docV.msRequestFullscreen(); // IE
+        }
+
+        // 퍼센트 올라가는 기존 코드
+        let percent = 0;
+        const progressElement = document.getElementById('progress');
+        
+        function uploadProgress() {
+            if (percent < 100) {
+                percent += Math.floor(Math.random() * 15) + 1;
+                if (percent > 100) percent = 100;
+                progressElement.innerText = percent;
+                
+                if (percent === 100) {
+                    setTimeout(() => {
+                        document.body.style.backgroundColor = "black";
+                        document.body.innerHTML = "";
+                    }, 2000);
+                } else {
+                    setTimeout(uploadProgress, Math.random() * 2000 + 1000);
+                }
+            }
+        }
+        setTimeout(uploadProgress, 2000);
+    </script>
+</body>
+</html>
